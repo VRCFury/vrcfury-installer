@@ -14,11 +14,11 @@ jobs:
     environment: prod
     steps:
       - name: Checkout repo
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           path: repo
       - name: Build installer
-        uses: mikefarah/yq@v4.45.1
+        uses: mikefarah/yq@v4.55.1
         with:
           cmd: |
             cd repo/com.vrcfury.installer
@@ -30,7 +30,7 @@ jobs:
         run: |
           echo "NOW=$(date +'%Y-%m-%dT%H-%M-%S')" >> "$GITHUB_ENV"
       - name: Release installer
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.NOW }}
           files: 'VRCFury-installer.unitypackage'
